@@ -1,0 +1,59 @@
+@startuml
+hide circle
+skinparam shadowing false
+skinparam classBackgroundColor #F2FBF6
+skinparam classBorderColor #126451
+skinparam ArrowColor #126451
+skinparam dpi 160
+title Внеучебные события   /   Связи SQLite
+entity applications {
+  id : INTEGER <<PK>>
+  event_id : INTEGER <<FK>>
+  student_id : INTEGER <<FK>>
+  registered : TEXT
+  status : TEXT
+  certificate : INTEGER
+  comment : TEXT
+}
+entity audiences {
+  event_id : INTEGER <<PK>> <<FK>>
+  group_id : INTEGER <<PK>> <<FK>>
+}
+entity events {
+  id : INTEGER <<PK>>
+  title : TEXT
+  type_id : INTEGER <<FK>>
+  level : TEXT
+  starts : TEXT
+  ends : TEXT
+  place : TEXT
+  url : TEXT
+  description : TEXT
+  status : TEXT
+  author_id : INTEGER <<FK>>
+}
+entity groups_list {
+  id : INTEGER <<PK>>
+  name : TEXT
+}
+entity types {
+  id : INTEGER <<PK>>
+  name : TEXT
+}
+entity users {
+  id : INTEGER <<PK>>
+  login : TEXT
+  salt : TEXT
+  hash : TEXT
+  name : TEXT
+  role : TEXT
+  group_id : INTEGER <<FK>>
+}
+events ||--o{ applications : event_id
+users ||--o{ applications : student_id
+events ||--o{ audiences : event_id
+groups_list ||--o{ audiences : group_id
+types ||--o{ events : type_id
+users ||--o{ events : author_id
+groups_list ||--o{ users : group_id
+@enduml
